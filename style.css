@@ -1,0 +1,262 @@
+/* ===== Design tokens ===== */
+:root {
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --card-bg: #ffffff;
+    --primary: #6c5ce7;
+    --primary-dark: #5b4bd6;
+    --text-dark: #2d3436;
+    --text-muted: #636e72;
+    --border: #e0e0e0;
+    --input-bg: #f7f7fb;
+    --success: #00b894;
+    --error: #e17055;
+    --radius: 16px;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    --shadow-soft: 0 4px 12px rgba(108, 92, 231, 0.15);
+}
+
+/* ===== Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    /* background: var(--bg-gradient); */
+     
+    background-image: linear-gradient(135deg, rgb(255, 255, 196) 0%, rgb(255, 97, 100) 50%, rgb(176, 0, 18) 100%);
+    transition-duration: .3s;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--text-dark);
+}
+
+/* ===== Card container ===== */
+.container {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 440px;
+    padding: 36px 32px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Header ===== */
+.header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.header p {
+    margin-top: 6px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* ===== Labels ===== */
+label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+}
+
+/* ===== Amount input ===== */
+.amount {
+    margin-bottom: 22px;
+}
+
+.amount input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--input-bg);
+    color: var(--text-dark);
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.amount input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.12);
+}
+
+/* ===== Dropdown row ===== */
+.dropdowns {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.select-container {
+    flex: 1;
+    min-width: 0;
+}
+
+.select-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--input-bg);
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.select-box:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.12);
+}
+
+.select-box img {
+    width: 34px;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: var(--shadow-soft);
+    flex-shrink: 0;
+    transition: transform 0.25s;
+}
+
+.select-box:hover img {
+    transform: scale(1.08);
+}
+
+.select-box select {
+    border: none;
+    background: transparent;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    width: 100%;
+    outline: none;
+}
+
+/* ===== Swap button ===== */
+.swap-btn {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 4px;
+    border: none;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease, background 0.25s;
+}
+
+.swap-btn:hover {
+    background: var(--primary-dark);
+    transform: rotate(180deg) scale(1.1);
+}
+
+.swap-btn:active {
+    transform: rotate(180deg) scale(0.95);
+}
+
+/* ===== Result message ===== */
+.msg {
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 600;
+    min-height: 26px;
+    margin-bottom: 22px;
+    color: var(--text-dark);
+    transition: color 0.25s;
+}
+
+.msg.error { color: var(--error); }
+.msg.success { color: var(--success); }
+
+/* ===== Convert button ===== */
+.convert-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--primary);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.2s, background 0.25s, box-shadow 0.25s;
+}
+
+.convert-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(108, 92, 231, 0.35);
+}
+
+.convert-btn:active {
+    transform: translateY(0);
+}
+
+.convert-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===== Loading spinner ===== */
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    display: none;
+    animation: spin 0.7s linear infinite;
+}
+
+.convert-btn.loading .spinner { display: inline-block; }
+.convert-btn.loading .btn-text { opacity: 0.85; }
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+    .container { padding: 28px 20px; }
+    .header h1 { font-size: 1.35rem; }
+    .dropdowns { gap: 8px; }
+    .select-box { padding: 8px; gap: 6px; }
+    .select-box img { width: 28px; }
+    .swap-btn { width: 40px; height: 40px; }
+}

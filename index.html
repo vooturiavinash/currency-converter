@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>💱 Currency Converter</h1>
+            <p>Real-time exchange rates at your fingertips</p>
+        </div>
+
+        <!-- Conversion form -->
+        <form class="converter" id="converter-form">
+            <!-- Amount input -->
+            <div class="amount">
+                <label for="amount">Enter Amount</label>
+                <input type="number" id="amount" value="1" min="0" step="any" placeholder="0.00">
+            </div>
+
+            <!-- From / Swap / To row -->
+            <div class="dropdowns">
+                <!-- From currency -->
+                <div class="select-container from">
+                    <label for="from-currency">From Currency</label>
+                    <div class="select-box">
+                        <img src="https://flagsapi.com/US/flat/64.png" alt="From flag" id="from-flag">
+                        <select id="from-currency"></select>
+                    </div>
+                </div>
+
+                <!-- Swap button -->
+                <button type="button" class="swap-btn" id="swap-btn" title="Swap currencies" aria-label="Swap currencies">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12M17 20l4-4M17 20l-4-4"/>
+                    </svg>
+                </button>
+
+                <!-- To currency -->
+                <div class="select-container to">
+                    <label for="to-currency">To Currency</label>
+                    <div class="select-box">
+                        <img src="https://flagsapi.com/IN/flat/64.png" alt="To flag" id="to-flag">
+                        <select id="to-currency"></select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result message -->
+            <div class="msg" id="result">Select currencies and enter an amount to convert.</div>
+
+            <!-- Convert button -->
+            <button type="submit" class="convert-btn" id="convert-btn">
+                <span class="btn-text">Convert</span>
+                <span class="spinner" aria-hidden="true"></span>
+            </button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
